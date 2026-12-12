@@ -1,516 +1,392 @@
 #!/usr/bin/env python3
-"""
-Google Scholar Citation Scraper using official scholarly library
-Scrapes citation data from Google Scholar profile and outputs JSON
-"""
+"""Fetch Google Scholar author profile and full paginated citations via SerpApi."""
 
-from scholarly import scholarly, ProxyGenerator
+from __future__ import annotations
+
+import argparse
 import json
-import time
-import sys
-import signal
 import os
-from functools import wraps
+import re
+import sys
+import tempfile
+import time
+import urllib.parse
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
 
-def timeout(seconds=3600):
-    """Timeout decorator to prevent hanging"""
-    def decorator(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            def timeout_handler(signum, frame):
-                raise TimeoutError(f"Function {func.__name__} timed out after {seconds} seconds")
-            
-            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
-            signal.alarm(seconds)
-            
-            try:
-                result = func(*args, **kwargs)
-            finally:
-                signal.alarm(0)
-                signal.signal(signal.SIGALRM, old_handler)
-            
-            return result
-        return wrapper
-    return decorator
+import requests
 
-class GoogleScholarScholarlyScaper:
-    def __init__(self, user_id):
-        self.user_id = user_id
-        
-        # Detect if running in GitHub Actions
-        self.is_github_actions = os.environ.get('GITHUB_ACTIONS') == 'true'
-        print(f"Running in GitHub Actions: {self.is_github_actions}")
-        
-        # Setup scholarly with proxy if in CI
-        self._setup_scholarly()
-    
-    def _setup_scholarly(self):
-        """Setup scholarly with appropriate configuration"""
-        try:
-            # Test basic scholarly functionality first
-            print("Testing scholarly library...")
-            print(f"Scholarly version: {getattr(scholarly, '__version__', 'unknown')}")
-            
-            # Always try to set up proxy as recommended by scholarly docs
-            print("Setting up scholarly with proxy (recommended by library)...")
-            pg = ProxyGenerator()
-            
-            # Try free proxies first (especially important for CI)
-            try:
-                print("Attempting to configure free proxies...")
-                success = pg.FreeProxies()
-                print(f"Free proxy setup result: {success}")
-                if success:
-                    scholarly.use_proxy(pg)
-                    print("Successfully configured free proxy")
-                    return
-            except Exception as e:
-                print(f"Free proxy setup failed: {e}")
-                import traceback
-                traceback.print_exc()
-            
-            # If free proxies fail, continue without (not ideal but functional)
-            print("Continuing without proxy - this may lead to rate limiting")
-            
-        except Exception as e:
-            print(f"Error setting up scholarly: {e}")
-            import traceback
-            traceback.print_exc()
-            print("Continuing without proxy...")
+SERPAPI_ENDPOINT = "https://serpapi.com/search.json"
+DEFAULT_PAGE_SIZE = 100
+DEFAULT_MAX_PAGES = 20
+RETRYABLE_STATUS_CODES = {500, 502, 503, 504}
 
-    @timeout(3600)  # 1 hour timeout
-    def get_profile_data(self):
-        """Scrape the profile data using scholarly library"""
-        try:
-            # For GitHub Actions, try using existing data if recent
-            if self.is_github_actions and self._use_recent_data():
-                return self._load_existing_data()
-            
-            print("Searching for author by ID...")
-            # Search for the author by scholar ID using correct API
-            try:
-                # First try with filled=False for faster response
-                print("Attempting search with filled=False...")
-                author = scholarly.search_author_id(self.user_id, filled=False)
-                print(f"Search result type: {type(author)}")
-                print(f"Search result keys: {list(author.keys()) if isinstance(author, dict) else 'Not a dict'}")
-                print(f"Author name: {author.get('name', 'Unknown') if isinstance(author, dict) else 'N/A'}")
-                
-                # If that worked but we want more data, we can try filled=True as backup
-                if not author or not isinstance(author, dict):
-                    print("First search didn't return expected result, trying filled=True...")
-                    author = scholarly.search_author_id(self.user_id, filled=True)
-                    print(f"Filled search result type: {type(author)}")
-                elif isinstance(author, dict) and 'publications' not in author:
-                    print("Basic search worked but no publications, trying filled=True with publication_limit...")
-                    author = scholarly.search_author_id(self.user_id, filled=True, publication_limit=100)
-                    print(f"Search with publications - keys: {list(author.keys()) if isinstance(author, dict) else 'Not a dict'}")
-                    
-            except Exception as e:
-                print(f"Error searching for author: {e}")
-                import traceback
-                traceback.print_exc()
-                print("Trying alternative search method...")
-                return self._try_alternative_search()
-            
-            if not author:
-                print(f"No author found with ID: {self.user_id}")
-                print("Trying alternative search method...")
-                return self._try_alternative_search()
-            
-            print(f"Found author: {author.get('name', 'Unknown')}")
-            
-            # Check if author is already filled
-            is_filled = author.get('filled', False)
-            print(f"Author filled status: {is_filled}")
-            
-            if not is_filled:
-                print("Filling author details...")
-                # Fill in the author's complete details with retry mechanism
-                max_fill_attempts = 3
-                author_filled = None
-                
-                for attempt in range(max_fill_attempts):
-                    try:
-                        if attempt > 0:
-                            print(f"Fill attempt {attempt + 1}/{max_fill_attempts}")
-                            time.sleep(10 * attempt)  # Exponential backoff
-                        
-                        author_filled = scholarly.fill(author)
-                        print("Author details filled successfully")
-                        break
-                        
-                    except Exception as e:
-                        print(f"Error filling author details (attempt {attempt + 1}): {e}")
-                        if attempt == max_fill_attempts - 1:
-                            print("All fill attempts failed, using basic author data")
-                            author_filled = author
-            else:
-                print("Author already filled, skipping fill step")
-                author_filled = author
-            
-            print("Extracting profile information...")
-            profile_data = self._extract_profile_info(author_filled)
-            
-            # Debug: print author structure
-            print("=== DEBUG: Author Object Structure ===")
-            if isinstance(author_filled, dict):
-                for key, value in author_filled.items():
-                    if key == 'publications':
-                        print(f"{key}: [{len(value)} items]" if isinstance(value, list) else f"{key}: {type(value)}")
-                    else:
-                        print(f"{key}: {value}")
-            print("=== END DEBUG ===")
-            
-            print("Extracting publications...")
-            publications = self._extract_publications(author_filled, profile_data)
-            
-            # Combine data
-            result = {
-                **profile_data,
-                'publications': publications,
-                'last_updated': time.strftime('%Y-%m-%d %H:%M:%S'),
-                'scraper_method': 'scholarly'
-            }
-            
-            return result
-            
-        except TimeoutError as e:
-            print(f"Scraping timed out: {e}")
-            return self._fallback_data()
-        except Exception as e:
-            print(f"Error scraping profile: {e}")
-            import traceback
-            traceback.print_exc()
-            return self._fallback_data()
-    
-    def _use_recent_data(self):
-        """Check if we should use existing data instead of scraping"""
-        if os.path.exists('gs_data.json'):
-            try:
-                with open('gs_data.json', 'r', encoding='utf-8') as f:
-                    existing_data = json.load(f)
-                    last_updated = existing_data.get('last_updated', '')
-                    
-                    if last_updated:
-                        from datetime import datetime, timedelta
-                        try:
-                            last_date = datetime.strptime(last_updated, '%Y-%m-%d %H:%M:%S')
-                            if datetime.now() - last_date < timedelta(days=7):
-                                print("Found recent data (less than 7 days old), using existing")
-                                return True
-                        except ValueError:
-                            pass
-            except Exception as e:
-                print(f"Error checking existing data: {e}")
-        return False
-    
-    def _load_existing_data(self):
-        """Load and update timestamp of existing data"""
-        try:
-            with open('gs_data.json', 'r', encoding='utf-8') as f:
-                data = json.load(f)
-                data['last_updated'] = time.strftime('%Y-%m-%d %H:%M:%S')
-                data['note'] = 'Using recent existing data'
-                return data
-        except Exception as e:
-            print(f"Error loading existing data: {e}")
-            return None
-    
-    def _fallback_data(self):
-        """Return fallback data if scraping fails"""
-        fallback = {
-            "name": "Yuhang Zang",
-            "affiliation": "Shanghai AI Laboratory", 
-            "interests": ["Vision Language Model", "Computer Vision", "Natural Language Processing"],
-            "email_domain": "",
-            "homepage": "",
-            "total_citations": 0,
-            "h_index": 0,
-            "i10_index": 0,
-            "citations_per_year": {},
-            "publications": [],
-            "last_updated": time.strftime('%Y-%m-%d %H:%M:%S'),
-            "scraper_method": "scholarly",
-            "note": "Fallback data due to scraping failure"
-        }
-        
-        # Try to load existing data first
-        if os.path.exists('gs_data.json'):
-            try:
-                with open('gs_data.json', 'r', encoding='utf-8') as f:
-                    existing_data = json.load(f)
-                    existing_data['last_updated'] = time.strftime('%Y-%m-%d %H:%M:%S')
-                    existing_data['note'] = 'Existing data due to scraping failure'
-                    return existing_data
-            except Exception:
-                pass
-        
-        return fallback
-    
-    def _try_alternative_search(self):
-        """Try alternative search methods when direct ID search fails"""
-        try:
-            print("Attempting alternative search by author name...")
-            # Try searching by author name (we know this is Yuhang Zang)
-            search_query = scholarly.search_author('Yuhang Zang')
-            
-            # Look for the first few results
-            found_author = None
-            for i, author in enumerate(search_query):
-                if i >= 5:  # Only check first 5 results
-                    break
-                    
-                print(f"Checking author {i+1}: {author.get('name', 'Unknown')} at {author.get('affiliation', 'Unknown')}")
-                
-                # Look for Shanghai AI Laboratory affiliation
-                affiliation = author.get('affiliation', '').lower()
-                if 'shanghai ai laboratory' in affiliation or 'shanghai ai lab' in affiliation:
-                    print(f"Found matching author: {author.get('name')} at {author.get('affiliation')}")
-                    found_author = author
-                    break
-                    
-                # Also check if this might be the right person by name
-                name = author.get('name', '').lower()
-                if 'yuhang zang' in name:
-                    print(f"Found author by name match: {author.get('name')} at {author.get('affiliation')}")
-                    found_author = author
-                    break
-            
-            if not found_author:
-                print("No matching author found in alternative search")
-                return self._fallback_data()
-            
-            # Try to fill the found author
-            print("Filling alternative search result...")
-            try:
-                author_filled = scholarly.fill(found_author)
-            except Exception as e:
-                print(f"Error filling alternative author: {e}")
-                author_filled = found_author
-            
-            # Extract data
-            profile_data = self._extract_profile_info(author_filled)
-            publications = self._extract_publications(author_filled, profile_data)
-            
-            # Combine data
-            result = {
-                **profile_data,
-                'publications': publications,
-                'last_updated': time.strftime('%Y-%m-%d %H:%M:%S'),
-                'scraper_method': 'scholarly-alternative',
-                'note': 'Found via alternative name search'
-            }
-            
-            return result
-            
-        except Exception as e:
-            print(f"Alternative search failed: {e}")
-            import traceback
-            traceback.print_exc()
-            return self._fallback_data()
-    
-    def _extract_profile_info(self, author):
-        """Extract basic profile information"""
-        data = {}
-        
-        # Basic info
-        data['name'] = author.get('name', '')
-        data['affiliation'] = author.get('affiliation', '')
-        data['interests'] = author.get('interests', [])
-        data['email_domain'] = author.get('email_domain', '')
-        data['homepage'] = author.get('homepage', '')
-        
-        # Citation stats
-        data['total_citations'] = author.get('citedby', 0)
-        data['h_index'] = author.get('hindex', 0)
-        data['i10_index'] = author.get('i10index', 0)
-        
-        # Citation stats by year
-        data['citations_per_year'] = author.get('cites_per_year', {})
-        
-        print(f"Profile: {data['name']} at {data['affiliation']}")
-        print(f"Citations: {data['total_citations']}, H-index: {data['h_index']}, i10-index: {data['i10_index']}")
-        
-        return data
-    
-    def _extract_publications(self, author, profile_data):
-        """Extract publications with detailed information"""
-        publications = []
-        
-        print(f"Author object keys: {list(author.keys()) if isinstance(author, dict) else 'Not a dict'}")
-        print(f"Author filled status: {author.get('filled', 'unknown')}")
-        
-        if 'publications' not in author:
-            print("No 'publications' key found in author data")
-            print("This might mean the author object is not filled or has no publications")
-            
-            # Try to fill the author if not already filled
-            if not author.get('filled', False):
-                print("Attempting to fill author to get publications...")
-                try:
-                    filled_author = scholarly.fill(author)
-                    print(f"After fill - keys: {list(filled_author.keys())}")
-                    if 'publications' in filled_author:
-                        author = filled_author
-                        print(f"Successfully filled author, now has {len(filled_author['publications'])} publications")
-                    else:
-                        print("Even after filling, no publications found")
-                        return publications
-                except Exception as e:
-                    print(f"Error filling author: {e}")
-                    return publications
-            else:
-                print("Author is marked as filled but still no publications")
-                return publications
-        
-        author_pubs = author['publications']
-        total_pubs = len(author_pubs)
-        print(f"Found {total_pubs} publications")
-        
-        for i, pub in enumerate(author_pubs):
-            try:
-                print(f"Processing publication {i+1}/{total_pubs}: {pub.get('bib', {}).get('title', 'Unknown')}")
-                
-                # Debug: print publication keys to understand structure
-                if i == 0:  # Only for first publication to avoid spam
-                    print(f"DEBUG: First publication keys: {list(pub.keys())}")
-                    print(f"DEBUG: author_pub_id: {pub.get('author_pub_id', 'NOT FOUND')}")
-                    print(f"DEBUG: gsrank: {pub.get('gsrank', 'NOT FOUND')}")
-                    print(f"DEBUG: container_type: {pub.get('container_type', 'NOT FOUND')}")
-                    print(f"DEBUG: filled: {pub.get('filled', 'NOT FOUND')}")
-                
-                # Extract basic info first
-                pub_data = {
-                    'title': pub.get('bib', {}).get('title', ''),
-                    'authors': pub.get('bib', {}).get('author', ''),
-                    'venue': pub.get('bib', {}).get('venue', ''),
-                    'year': pub.get('bib', {}).get('pub_year'),
-                    'citations': pub.get('num_citations', 0),
-                    'pub_url': pub.get('pub_url', ''),
-                    'key': pub.get('author_pub_id', ''),  # The paper key like 'hW23VKIAAAAJ:u-x6o8ySG0sC'
-                }
-                
-                # Try to get more details if available
-                try:
-                    if not pub_data['venue'] and 'bib' in pub:
-                        # Try to extract venue from journal or conference
-                        bib = pub['bib']
-                        pub_data['venue'] = bib.get('journal', bib.get('conference', ''))
-                    
-                    # Convert year to int if possible
-                    if pub_data['year']:
-                        try:
-                            pub_data['year'] = int(pub_data['year'])
-                        except (ValueError, TypeError):
-                            pass
-                            
-                except Exception as detail_error:
-                    print(f"Error extracting details for publication {i+1}: {detail_error}")
-                
-                publications.append(pub_data)
-                
-                # Save intermediate results periodically
-                if i % 10 == 0 and profile_data:
-                    self._save_intermediate_result(profile_data, publications, i+1, total_pubs)
-                
-                # Add delay to avoid rate limiting
-                delay = 2 if self.is_github_actions else 0.5
-                time.sleep(delay)
-                
-            except Exception as e:
-                print(f"Error processing publication {i+1}: {e}")
+
+class ScholarScrapeError(RuntimeError):
+    """Raised when SerpApi returns an error or invalid scholar payload."""
+
+
+def redact_secrets(text: str, api_key: str = "") -> str:
+    """Scrub API keys from URLs and exception messages before logging."""
+    redacted = re.sub(r"(api_key=)[^&\s\"']+", r"\1REDACTED", text or "")
+    for candidate in (api_key, urllib.parse.quote(api_key, safe="") if api_key else ""):
+        if candidate:
+            redacted = redacted.replace(candidate, "REDACTED")
+    return redacted
+
+
+def _to_int(value: Any, default: int = 0) -> int:
+    if value is None or isinstance(value, bool):
+        return default
+    if isinstance(value, int):
+        return value
+    text = str(value).strip().replace(",", "")
+    if not text:
+        return default
+    try:
+        return int(text)
+    except ValueError:
+        return default
+
+
+def _parse_email_domain(raw_email: str) -> str:
+    text = (raw_email or "").strip()
+    if not text:
+        return ""
+    match = re.search(r"(?:\bat|\bde)\s+([A-Za-z0-9.-]+\.[A-Za-z]{2,})", text)
+    if match:
+        return f"@{match.group(1)}"
+    return text
+
+
+def _parse_cited_by_metrics(cited_by: dict[str, Any]) -> tuple[int, int, int, dict[str, int]]:
+    table = cited_by.get("table")
+    total_citations: int | None = None
+    h_index: int | None = None
+    i10_index: int | None = None
+
+    if isinstance(table, list):
+        for idx, row in enumerate(table):
+            if not isinstance(row, dict):
                 continue
-        
-        # Sort by citation count (descending)
-        publications.sort(key=lambda x: x.get('citations', 0), reverse=True)
-        print(f"Successfully extracted {len(publications)} publications")
-        
-        return publications
-    
-    def _save_intermediate_result(self, profile_data, publications, current, total):
-        """Save intermediate results to avoid data loss"""
-        try:
-            sorted_pubs = sorted(publications, key=lambda x: x.get('citations', 0), reverse=True)
-            
-            result = {
-                **profile_data,
-                'publications': sorted_pubs,
-                'scraping_progress': {
-                    'current': current,
-                    'total': total,
-                    'percentage': round((current / total) * 100, 2)
-                },
-                'last_updated': time.strftime('%Y-%m-%d %H:%M:%S'),
-                'scraper_method': 'scholarly'
-            }
-            
-            # Save to output file
-            with open('gs_data.json', 'w', encoding='utf-8') as f:
-                json.dump(result, f, indent=2, ensure_ascii=False)
-            
-            print(f"Saved intermediate result: {current}/{total} publications ({result['scraping_progress']['percentage']}%)")
-            
-        except Exception as e:
-            print(f"Error saving intermediate result: {e}")
+            if "citations" in row and isinstance(row["citations"], dict):
+                total_citations = _to_int(row["citations"].get("all"))
+            elif "h_index" in row and isinstance(row["h_index"], dict):
+                h_index = _to_int(row["h_index"].get("all"))
+            elif "i10_index" in row and isinstance(row["i10_index"], dict):
+                i10_index = _to_int(row["i10_index"].get("all"))
+            else:
+                # Fallback for localized SerpApi keys (e.g. indice_h / indice_i10)
+                first_dict = next((v for v in row.values() if isinstance(v, dict) and "all" in v), None)
+                if first_dict is not None:
+                    val = _to_int(first_dict.get("all"))
+                    if idx == 0 and total_citations is None:
+                        total_citations = val
+                    elif idx == 1 and h_index is None:
+                        h_index = val
+                    elif idx == 2 and i10_index is None:
+                        i10_index = val
 
-    def scrape_all(self):
-        """Main scraping method"""
-        print(f"Scraping Google Scholar profile using scholarly library: {self.user_id}")
-        
-        data = self.get_profile_data()
-        if data:
-            # Remove scraping progress from final result
-            if 'scraping_progress' in data:
-                del data['scraping_progress']
-            
-            print(f"Successfully scraped {len(data.get('publications', []))} publications")
-            return data
-        else:
-            print("Failed to scrape profile data")
-            return None
+    graph = cited_by.get("graph")
+    if not isinstance(graph, list):
+        graph = cited_by.get("cited_by_graph")
+    citations_per_year: dict[str, int] = {}
+    if isinstance(graph, list):
+        for point in graph:
+            if not isinstance(point, dict):
+                continue
+            year = point.get("year")
+            citations = point.get("citations")
+            if year is not None and citations is not None:
+                citations_per_year[str(year).strip()] = _to_int(citations)
 
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: python scrape_scholar.py <user_id>")
-        print("Example: python scrape_scholar.py hW23VKIAAAAJ")
-        sys.exit(1)
-    
-    user_id = sys.argv[1]
-    scraper = GoogleScholarScholarlyScaper(user_id)
-    
-    data = scraper.scrape_all()
-    
-    if data:
-        # Check if total_citations is 0
-        if data.get('total_citations', 0) == 0:
-            print("\nSkipping save: total_citations is 0")
-            print("\nSummary (not saved):")
-            print(f"Name: {data.get('name', 'N/A')}")
-            print(f"Affiliation: {data.get('affiliation', 'N/A')}")
-            print(f"Total Citations: {data.get('total_citations', 0)}")
-            print(f"H-index: {data.get('h_index', 0)}")
-            print(f"i10-index: {data.get('i10_index', 0)}")
-            print(f"Publications: {len(data.get('publications', []))}")
-        else:
-            # Output to JSON file
-            output_file = 'gs_data.json'
-            with open(output_file, 'w', encoding='utf-8') as f:
-                json.dump(data, f, indent=2, ensure_ascii=False)
-            
-            print(f"Final data saved to {output_file}")
-            
-            # Print summary
-            print("\nSummary:")
-            print(f"Name: {data.get('name', 'N/A')}")
-            print(f"Affiliation: {data.get('affiliation', 'N/A')}")
-            print(f"Total Citations: {data.get('total_citations', 0)}")
-            print(f"H-index: {data.get('h_index', 0)}")
-            print(f"i10-index: {data.get('i10_index', 0)}")
-            print(f"Publications: {len(data.get('publications', []))}")
+    return (
+        total_citations or 0,
+        h_index or 0,
+        i10_index or 0,
+        citations_per_year,
+    )
+
+
+def _parse_article(article: dict[str, Any]) -> dict[str, Any]:
+    year_raw = article.get("year")
+    year_str = str(year_raw).strip() if year_raw is not None else ""
+    year: int | None = int(year_str) if year_str.isdigit() else None
+
+    cited_by_field = article.get("cited_by")
+    if isinstance(cited_by_field, dict):
+        citations = _to_int(cited_by_field.get("value"), default=0)
     else:
-        print("Failed to scrape data")
-        sys.exit(1)
+        citations = _to_int(cited_by_field, default=0)
+
+    return {
+        "title": (article.get("title") or "").strip(),
+        "authors": (article.get("authors") or "").strip(),
+        "venue": (article.get("publication") or "").strip(),
+        "year": year,
+        "citations": citations,
+        "pub_url": (article.get("link") or "").strip(),
+        "key": (article.get("citation_id") or "").strip(),
+    }
+
+
+def fetch_serpapi_page(
+    session: requests.Session,
+    *,
+    author_id: str,
+    api_key: str,
+    start: int,
+    num: int,
+    max_retries: int = 3,
+    retry_delay: float = 2.0,
+) -> dict[str, Any]:
+    params = {
+        "engine": "google_scholar_author",
+        "author_id": author_id,
+        "hl": "en",
+        "start": start,
+        "num": num,
+        "api_key": api_key,
+    }
+    last_error: Exception | None = None
+
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = session.get(SERPAPI_ENDPOINT, params=params, timeout=(10, 30))
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt < max_retries:
+                wait_s = retry_delay * (2 ** (attempt - 1))
+                print(
+                    f"Transient network error on start={start} (attempt {attempt}/{max_retries}): "
+                    f"{redact_secrets(str(exc), api_key)}; retrying in {wait_s:.1f}s..."
+                )
+                time.sleep(wait_s)
+                continue
+            raise ScholarScrapeError(
+                f"Network request to SerpApi failed after {max_retries} attempts: "
+                f"{redact_secrets(str(exc), api_key)}"
+            ) from None
+
+        if response.status_code in RETRYABLE_STATUS_CODES and attempt < max_retries:
+            wait_s = retry_delay * (2 ** (attempt - 1))
+            print(
+                f"SerpApi returned HTTP {response.status_code} on start={start} "
+                f"(attempt {attempt}/{max_retries}); retrying in {wait_s:.1f}s..."
+            )
+            time.sleep(wait_s)
+            continue
+
+        payload: dict[str, Any] | None = None
+        try:
+            parsed = response.json()
+            if isinstance(parsed, dict):
+                payload = parsed
+        except ValueError:
+            payload = None
+
+        if payload and payload.get("error"):
+            err_msg = redact_secrets(str(payload["error"]), api_key)
+            raise ScholarScrapeError(f"SerpApi error (HTTP {response.status_code}): {err_msg}")
+
+        if not response.ok:
+            body_preview = redact_secrets(response.text[:300], api_key)
+            raise ScholarScrapeError(f"SerpApi HTTP {response.status_code}: {body_preview}")
+
+        if payload is None:
+            raise ScholarScrapeError("SerpApi returned a non-JSON response.")
+
+        return payload
+
+    raise ScholarScrapeError(
+        f"Failed to fetch SerpApi page start={start}: {redact_secrets(str(last_error), api_key)}"
+    )
+
+
+def scrape_author_profile(
+    author_id: str,
+    api_key: str,
+    *,
+    page_size: int = DEFAULT_PAGE_SIZE,
+    max_pages: int = DEFAULT_MAX_PAGES,
+    session: requests.Session | None = None,
+) -> dict[str, Any]:
+    if not author_id.strip():
+        raise ScholarScrapeError("Google Scholar author_id must not be empty.")
+    if not api_key.strip():
+        raise ScholarScrapeError(
+            "Missing SERPAPI_API_KEY environment variable. "
+            "Configure it in GitHub Settings -> Secrets and variables -> Actions -> SERPAPI_API_KEY."
+        )
+    if not (1 <= page_size <= 100):
+        raise ScholarScrapeError("page_size must be between 1 and 100.")
+
+    owns_session = session is None
+    http = session or requests.Session()
+    try:
+        publications_by_id: dict[str, dict[str, Any]] = {}
+        profile_meta: dict[str, Any] = {}
+
+        for page_idx in range(max_pages):
+            start = page_idx * page_size
+            print(f"Fetching Google Scholar author={author_id} page={page_idx + 1} (start={start}, num={page_size})...")
+            payload = fetch_serpapi_page(
+                http,
+                author_id=author_id,
+                api_key=api_key,
+                start=start,
+                num=page_size,
+            )
+
+            if page_idx == 0:
+                author = payload.get("author")
+                if not isinstance(author, dict) or not author.get("name"):
+                    raise ScholarScrapeError(f"SerpApi payload missing author metadata for {author_id}.")
+
+                raw_interests = author.get("interests") or []
+                interests = [
+                    item["title"].strip()
+                    for item in raw_interests
+                    if isinstance(item, dict) and isinstance(item.get("title"), str) and item["title"].strip()
+                ]
+                total_citations, h_index, i10_index, citations_per_year = _parse_cited_by_metrics(
+                    payload.get("cited_by") if isinstance(payload.get("cited_by"), dict) else {}
+                )
+                profile_meta = {
+                    "name": (author.get("name") or "").strip(),
+                    "affiliation": (author.get("affiliations") or "").strip(),
+                    "interests": interests,
+                    "email_domain": _parse_email_domain(author.get("email") or ""),
+                    "homepage": (author.get("website") or "").strip(),
+                    "total_citations": total_citations,
+                    "h_index": h_index,
+                    "i10_index": i10_index,
+                    "citations_per_year": citations_per_year,
+                }
+
+            articles = payload.get("articles")
+            if not isinstance(articles, list) or not articles:
+                break
+
+            added_on_page = 0
+            for raw_article in articles:
+                if not isinstance(raw_article, dict):
+                    continue
+                pub = _parse_article(raw_article)
+                if not pub["key"] and not pub["title"]:
+                    continue
+                dedup_key = pub["key"] or f"{pub['title']}::{pub['year'] or ''}"
+                if dedup_key not in publications_by_id:
+                    publications_by_id[dedup_key] = pub
+                    added_on_page += 1
+
+            print(f"  Received {len(articles)} articles ({added_on_page} new, {len(publications_by_id)} total).")
+
+            pagination = payload.get("serpapi_pagination")
+            has_next = isinstance(pagination, dict) and bool(pagination.get("next"))
+            if len(articles) < page_size or not has_next or added_on_page == 0:
+                break
+
+        publications = sorted(
+            publications_by_id.values(),
+            key=lambda p: (-p["citations"], -(p["year"] or 0), p["title"], p["key"]),
+        )
+        if not publications:
+            raise ScholarScrapeError(f"No publications returned for author {author_id}.")
+
+        summed_citations = sum(p["citations"] for p in publications)
+        if profile_meta.get("total_citations", 0) <= 0 and summed_citations <= 0:
+            raise ScholarScrapeError("Refusing to save scrape result with 0 total citations.")
+        if profile_meta.get("total_citations", 0) <= 0 < summed_citations:
+            profile_meta["total_citations"] = summed_citations
+        if profile_meta.get("h_index", 0) <= 0 < summed_citations:
+            profile_meta["h_index"] = sum(
+                1 for rank, pub in enumerate(publications, start=1) if pub["citations"] >= rank
+            )
+        if profile_meta.get("i10_index", 0) <= 0 < summed_citations:
+            profile_meta["i10_index"] = sum(1 for pub in publications if pub["citations"] >= 10)
+
+        return {
+            **profile_meta,
+            "publications": publications,
+            "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+            "scraper_method": "serpapi",
+        }
+    finally:
+        if owns_session:
+            http.close()
+
+
+def atomic_write_json(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Fetch Google Scholar author profile and paginated citations via SerpApi."
+    )
+    parser.add_argument("user_id", help="Google Scholar author ID (e.g. hW23VKIAAAAJ)")
+    parser.add_argument(
+        "-o",
+        "--output",
+        default="gs_data.json",
+        help="Output JSON file path (default: gs_data.json)",
+    )
+    parser.add_argument(
+        "--page-size",
+        type=int,
+        default=DEFAULT_PAGE_SIZE,
+        help="Articles per SerpApi page, 1..100 (default: 100)",
+    )
+    parser.add_argument(
+        "--max-pages",
+        type=int,
+        default=DEFAULT_MAX_PAGES,
+        help="Maximum pages to fetch per run (default: 20)",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    api_key = os.environ.get("SERPAPI_API_KEY", "").strip()
+
+    try:
+        data = scrape_author_profile(
+            args.user_id,
+            api_key,
+            page_size=args.page_size,
+            max_pages=args.max_pages,
+        )
+        output_path = Path(args.output)
+        atomic_write_json(output_path, data)
+    except ScholarScrapeError as exc:
+        msg = redact_secrets(str(exc), api_key)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error::{msg}", file=sys.stderr)
+        else:
+            print(f"Error: {msg}", file=sys.stderr)
+        return 1
+
+    print(f"Saved Google Scholar data to {args.output}")
+    print(
+        f"Summary: {data['name']} | total_citations={data['total_citations']} | "
+        f"h_index={data['h_index']} | i10_index={data['i10_index']} | "
+        f"publications={len(data['publications'])}"
+    )
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
