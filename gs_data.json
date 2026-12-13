@@ -6,7 +6,7 @@
   ],
   "email_domain": "@pjlab.org.cn",
   "homepage": "https://yuhangzang.github.io/",
-  "total_citations": 15026,
+  "total_citations": 15102,
   "h_index": 48,
   "i10_index": 84,
   "citations_per_year": {
@@ -14,9 +14,9 @@
     "2021": 194,
     "2022": 338,
     "2023": 457,
-    "2024": 1623,
+    "2024": 1624,
     "2025": 4230,
-    "2026": 8034
+    "2026": 8109
   },
   "publications": [
     {
@@ -24,7 +24,7 @@
       "authors": "L Chen, J Li, X Dong, P Zhang, Y Zang, Z Chen, H Duan, J Wang, Y Qiao, ...",
       "venue": "Neural Information Processing Systems (NeurIPS), 2024",
       "year": 2024,
-      "citations": 1605,
+      "citations": 1615,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:UebtZRa9Y70C",
       "key": "hW23VKIAAAAJ:UebtZRa9Y70C"
     },
@@ -33,7 +33,7 @@
       "authors": "Z Cai, M Cao, H Chen, K Chen, K Chen, X Chen, X Chen, Z Chen, Z Chen, ...",
       "venue": "arXiv preprint arXiv:2403.17297, 2024",
       "year": 2024,
-      "citations": 851,
+      "citations": 852,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:Se3iqnhoufwC",
       "key": "hW23VKIAAAAJ:Se3iqnhoufwC"
     },
@@ -51,7 +51,7 @@
       "authors": "H Duan, J Yang, Y Qiao, X Fang, L Chen, Y Liu, X Dong, Y Zang, P Zhang, ...",
       "venue": "ACM Multimedia (ACM MM) Open Source Software Competition, 2024",
       "year": 2024,
-      "citations": 767,
+      "citations": 775,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:4TOpqqG69KYC",
       "key": "hW23VKIAAAAJ:4TOpqqG69KYC"
     },
@@ -60,7 +60,7 @@
       "authors": "Z Liu, Z Sun, Y Zang, X Dong, Y Cao, H Duan, D Lin, J Wang",
       "venue": "IEEE International Conference on Computer Vision (ICCV), 2025",
       "year": 2025,
-      "citations": 710,
+      "citations": 711,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:O3NaXMp0MMsC",
       "key": "hW23VKIAAAAJ:O3NaXMp0MMsC"
     },
@@ -69,7 +69,7 @@
       "authors": "B Zhang, P Zhang, X Dong, Y Zang, J Wang",
       "venue": "European Conference on Computer Vision (ECCV), 2024",
       "year": 2024,
-      "citations": 636,
+      "citations": 637,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:roLk4NBRz8UC",
       "key": "hW23VKIAAAAJ:roLk4NBRz8UC"
     },
@@ -78,7 +78,7 @@
       "authors": "L Chen, X Wei, J Li, X Dong, P Zhang, Y Zang, Z Chen, H Duan, B Lin, ...",
       "venue": "Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2024",
       "year": 2024,
-      "citations": 584,
+      "citations": 585,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:3fE2CSJIrl8C",
       "key": "hW23VKIAAAAJ:3fE2CSJIrl8C"
     },
@@ -87,7 +87,7 @@
       "authors": "OC Contributors",
       "venue": "URL https://github. com/open-compass/opencompass, 0",
       "year": null,
-      "citations": 581,
+      "citations": 582,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:zA6iFVUQeVQC",
       "key": "hW23VKIAAAAJ:zA6iFVUQeVQC"
     },
@@ -96,7 +96,7 @@
       "authors": "L Xing, Q Huang, X Dong, J Lu, P Zhang, Y Zang, Y Cao, C He, J Wang, ...",
       "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern …, 2025",
       "year": 2025,
-      "citations": 496,
+      "citations": 499,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:4OULZ7Gr8RgC",
       "key": "hW23VKIAAAAJ:4OULZ7Gr8RgC"
     },
@@ -114,7 +114,7 @@
       "authors": "J Wang, W Zhang, Y Zang, Y Cao, J Pang, T Gong, K Chen, Z Liu, CC Loy, ...",
       "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2021",
       "year": 2021,
-      "citations": 468,
+      "citations": 469,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:2osOgNQ5qMEC",
       "key": "hW23VKIAAAAJ:2osOgNQ5qMEC"
     },
@@ -132,7 +132,7 @@
       "authors": "Y Ma, Y Zang, L Chen, M Chen, Y Jiao, X Li, X Lu, Z Liu, Y Ma, X Dong, ...",
       "venue": "Neural Information Processing Systems (NeurIPS) Spotlight, Datasets and …, 2024",
       "year": 2024,
-      "citations": 388,
+      "citations": 394,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:ULOm3_A8WrAC",
       "key": "hW23VKIAAAAJ:ULOm3_A8WrAC"
     },
@@ -141,7 +141,7 @@
       "authors": "P Zhang, X Dong, Y Zang, Y Cao, R Qian, L Chen, Q Guo, H Duan, ...",
       "venue": "arXiv preprint arXiv:2407.03320, 2024",
       "year": 2024,
-      "citations": 343,
+      "citations": 344,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:_kc_bZDykSQC",
       "key": "hW23VKIAAAAJ:_kc_bZDykSQC"
     },
@@ -150,7 +150,7 @@
       "authors": "R Qian, X Dong, P Zhang, Y Zang, S Ding, D Lin, J Wang",
       "venue": "Advances in Neural Information Processing Systems 37, 119336-119360, 2024",
       "year": 2024,
-      "citations": 325,
+      "citations": 329,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:NhqRSupF_l8C",
       "key": "hW23VKIAAAAJ:NhqRSupF_l8C"
     },
@@ -159,7 +159,7 @@
       "authors": "Y Zang, W Li, K Zhou, C Huang, CC Loy",
       "venue": "arXiv preprint arXiv:2210.07225, 2022",
       "year": 2022,
-      "citations": 311,
+      "citations": 310,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:Tyk-4Ss8FVUC",
       "key": "hW23VKIAAAAJ:Tyk-4Ss8FVUC"
     },
@@ -168,7 +168,7 @@
       "authors": "Z Sun, Y Fang, T Wu, P Zhang, Y Zang, S Kong, Y Xiong, D Lin, J Wang",
       "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2024",
       "year": 2024,
-      "citations": 304,
+      "citations": 308,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:WF5omc3nYNoC",
       "key": "hW23VKIAAAAJ:WF5omc3nYNoC"
     },
@@ -180,6 +180,15 @@
       "citations": 287,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:xtRiw3GOFMkC",
       "key": "hW23VKIAAAAJ:xtRiw3GOFMkC"
+    },
+    {
+      "title": "Ovo-bench: How far is your video-llms from real-world online video understanding?",
+      "authors": "J Niu, Y Li, Z Miao, C Ge, Y Zhou, Q He, X Dong, H Duan, S Ding, R Qian, ...",
+      "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …, 2025",
+      "year": 2025,
+      "citations": 281,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:iH-uZ7U-co4C",
+      "key": "hW23VKIAAAAJ:iH-uZ7U-co4C"
     },
     {
       "title": "Scene Text Detection with Supervised Pyramid Context Network",
@@ -195,18 +204,18 @@
       "authors": "Y Wang, Y Zang, H Li, C Jin, J Wang",
       "venue": "arXiv preprint arXiv:2503.05236, 2025",
       "year": 2025,
-      "citations": 273,
+      "citations": 276,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:ns9cj8rnVeAC",
       "key": "hW23VKIAAAAJ:ns9cj8rnVeAC"
     },
     {
-      "title": "Ovo-bench: How far is your video-llms from real-world online video understanding?",
-      "authors": "J Niu, Y Li, Z Miao, C Ge, Y Zhou, Q He, X Dong, H Duan, S Ding, R Qian, ...",
+      "title": "Dispider: Enabling video llms with active real-time interaction via disentangled perception, decision, and reaction",
+      "authors": "R Qian, S Ding, X Dong, P Zhang, Y Zang, Y Cao, D Lin, J Wang",
       "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …, 2025",
       "year": 2025,
-      "citations": 272,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:iH-uZ7U-co4C",
-      "key": "hW23VKIAAAAJ:iH-uZ7U-co4C"
+      "citations": 254,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:r0BpntZqJG4C",
+      "key": "hW23VKIAAAAJ:r0BpntZqJG4C"
     },
     {
       "title": "InternLM-XComposer2-4KHD: A Pioneering Large Vision-Language Model Handling Resolutions from 336 Pixels to 4K HD",
@@ -216,15 +225,6 @@
       "citations": 250,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:hqOjcs7Dif8C",
       "key": "hW23VKIAAAAJ:hqOjcs7Dif8C"
-    },
-    {
-      "title": "Dispider: Enabling video llms with active real-time interaction via disentangled perception, decision, and reaction",
-      "authors": "R Qian, S Ding, X Dong, P Zhang, Y Zang, Y Cao, D Lin, J Wang",
-      "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …, 2025",
-      "year": 2025,
-      "citations": 247,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:r0BpntZqJG4C",
-      "key": "hW23VKIAAAAJ:r0BpntZqJG4C"
     },
     {
       "title": "Mvsgaussian: Fast generalizable gaussian splatting reconstruction from multi-view stereo",
@@ -240,7 +240,7 @@
       "authors": "Y Zang, C Huang, CC Loy",
       "venue": "IEEE International Conference on Computer Vision (ICCV), 2021",
       "year": 2021,
-      "citations": 202,
+      "citations": 203,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:qjMakFHDy7sC",
       "key": "hW23VKIAAAAJ:qjMakFHDy7sC"
     },
@@ -249,7 +249,7 @@
       "authors": "S Ding, R Qian, X Dong, P Zhang, Y Zang, Y Cao, Y Guo, D Lin, J Wang",
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV), 13614-13624, 2025",
       "year": 2025,
-      "citations": 162,
+      "citations": 163,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:mVmsd5A6BfQC",
       "key": "hW23VKIAAAAJ:mVmsd5A6BfQC"
     },
@@ -258,7 +258,7 @@
       "authors": "P Ling, J Bu, P Zhang, X Dong, Y Zang, T Wu, H Chen, J Wang, Y Jin",
       "venue": "arXiv preprint arXiv:2406.05338, 2024",
       "year": 2024,
-      "citations": 151,
+      "citations": 153,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:kNdYIx-mwKoC",
       "key": "hW23VKIAAAAJ:kNdYIx-mwKoC"
     },
@@ -272,6 +272,15 @@
       "key": "hW23VKIAAAAJ:vRqMK49ujn8C"
     },
     {
+      "title": "MMDU: A Multi-Turn Multi-Image Dialog Understanding Benchmark and Instruction-Tuning Dataset for LVLMs",
+      "authors": "Z Liu, T Chu, Y Zang, X Wei, X Dong, P Zhang, Z Liang, Y Xiong, Y Qiao, ...",
+      "venue": "Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2024",
+      "year": 2024,
+      "citations": 130,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:Zph67rFs4hoC",
+      "key": "hW23VKIAAAAJ:Zph67rFs4hoC"
+    },
+    {
       "title": "Intern-s1: A scientific multimodal foundation model",
       "authors": "L Bai, Z Cai, Y Cao, M Cao, W Cao, C Chen, H Chen, K Chen, P Chen, ...",
       "venue": "arXiv preprint arXiv:2508.15763, 2025",
@@ -281,20 +290,11 @@
       "key": "hW23VKIAAAAJ:OU6Ihb5iCvQC"
     },
     {
-      "title": "MMDU: A Multi-Turn Multi-Image Dialog Understanding Benchmark and Instruction-Tuning Dataset for LVLMs",
-      "authors": "Z Liu, T Chu, Y Zang, X Wei, X Dong, P Zhang, Z Liang, Y Xiong, Y Qiao, ...",
-      "venue": "Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track, 2024",
-      "year": 2024,
-      "citations": 128,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:Zph67rFs4hoC",
-      "key": "hW23VKIAAAAJ:Zph67rFs4hoC"
-    },
-    {
       "title": "Pref-GRPO: Pairwise Preference Reward-based GRPO for Stable Text-to-Image Reinforcement Learning",
       "authors": "Y Wang, Z Li, Y Zang, Y Zhou, J Bu, C Wang, Q Lu, C Jin, J Wang",
       "venue": "arXiv preprint arXiv:2508.20751, 2025",
       "year": 2025,
-      "citations": 124,
+      "citations": 125,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:WbkHhVStYXYC",
       "key": "hW23VKIAAAAJ:WbkHhVStYXYC"
     },
@@ -303,7 +303,7 @@
       "authors": "J Xia, Y Zang, P Gao, S Li, K Zhou",
       "venue": "arXiv preprint arXiv:2505.14677, 2025",
       "year": 2025,
-      "citations": 114,
+      "citations": 115,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:70eg2SAEIzsC",
       "key": "hW23VKIAAAAJ:70eg2SAEIzsC"
     },
@@ -312,7 +312,7 @@
       "authors": "Y Wang, Y Zang, C Wang, Q Lu, C Jin, J Wang",
       "venue": "Advances in Neural Information Processing Systems 38, 159130-159157, 2026",
       "year": 2026,
-      "citations": 113,
+      "citations": 114,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:35N4QoGY0k4C",
       "key": "hW23VKIAAAAJ:35N4QoGY0k4C"
     },
@@ -321,7 +321,7 @@
       "authors": "X Wei, X Liu, Y Zang, X Dong, Y Cao, J Wang, X Qiu, D Lin",
       "venue": "International Conference on Learning Representations, 56721-56742, 2026",
       "year": 2026,
-      "citations": 97,
+      "citations": 99,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:tOudhMTPpwUC",
       "key": "hW23VKIAAAAJ:tOudhMTPpwUC"
     },
@@ -330,7 +330,7 @@
       "authors": "Z Sun, Z Liu, Y Zang, Y Cao, X Dong, T Wu, D Lin, J Wang",
       "venue": "arXiv preprint arXiv:2508.04700, 2025",
       "year": 2025,
-      "citations": 94,
+      "citations": 95,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:SP6oXDckpogC",
       "key": "hW23VKIAAAAJ:SP6oXDckpogC"
     },
@@ -348,7 +348,7 @@
       "authors": "X Wei, X Liu, Y Zang, X Dong, P Zhang, Y Cao, J Tong, H Duan, Q Guo, ...",
       "venue": "arXiv preprint arXiv:2502.05173, 2025",
       "year": 2025,
-      "citations": 89,
+      "citations": 90,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:isC4tDSrTZIC",
       "key": "hW23VKIAAAAJ:isC4tDSrTZIC"
     },
@@ -371,6 +371,15 @@
       "key": "hW23VKIAAAAJ:tzM49s52ZIMC"
     },
     {
+      "title": "Dicache: Let diffusion model determine its own cache",
+      "authors": "J Bu, P Ling, Y Zhou, Y Wang, Y Zang, D Lin, J Wang",
+      "venue": "International Conference on Learning Representations, 73778-73803, 2026",
+      "year": 2026,
+      "citations": 72,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:p2g8aNsByqUC",
+      "key": "hW23VKIAAAAJ:p2g8aNsByqUC"
+    },
+    {
       "title": "Visual Agentic Reinforcement Fine-Tuning",
       "authors": "Z Liu, Y Zang, Y Zou, Z Liang, X Dong, Y Cao, H Duan, D Lin, J Wang",
       "venue": "arXiv preprint arXiv:2505.14246, 2025",
@@ -380,22 +389,22 @@
       "key": "hW23VKIAAAAJ:2P1L_qKh6hAC"
     },
     {
-      "title": "Dicache: Let diffusion model determine its own cache",
-      "authors": "J Bu, P Ling, Y Zhou, Y Wang, Y Zang, D Lin, J Wang",
-      "venue": "International Conference on Learning Representations, 73778-73803, 2026",
-      "year": 2026,
-      "citations": 71,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:p2g8aNsByqUC",
-      "key": "hW23VKIAAAAJ:p2g8aNsByqUC"
-    },
-    {
       "title": "Mm-ifengine: Towards multimodal instruction following",
       "authors": "S Ding, S Wu, X Zhao, Y Zang, H Duan, X Dong, P Zhang, Y Cao, D Lin, ...",
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV), 1099-1109, 2025",
       "year": 2025,
-      "citations": 65,
+      "citations": 66,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:RYcK_YlVTxYC",
       "key": "hW23VKIAAAAJ:RYcK_YlVTxYC"
+    },
+    {
+      "title": "Caprl: Stimulating dense image caption capabilities via reinforcement learning",
+      "authors": "L Xing, X Dong, Y Zang, Y Cao, J Liang, Q Huang, J Wang, F Wu, D Lin",
+      "venue": "International Conference on Learning Representations, 13066-13093, 2026",
+      "year": 2026,
+      "citations": 64,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:sSrBHYA8nusC",
+      "key": "hW23VKIAAAAJ:sSrBHYA8nusC"
     },
     {
       "title": "InternLM-XComposer2. 5-OmniLive: A Comprehensive Multimodal System for Long-term Streaming Video and Audio Interactions",
@@ -405,15 +414,6 @@
       "citations": 64,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:L8Ckcad2t8MC",
       "key": "hW23VKIAAAAJ:L8Ckcad2t8MC"
-    },
-    {
-      "title": "Caprl: Stimulating dense image caption capabilities via reinforcement learning",
-      "authors": "L Xing, X Dong, Y Zang, Y Cao, J Liang, Q Huang, J Wang, F Wu, D Lin",
-      "venue": "International Conference on Learning Representations, 13066-13093, 2026",
-      "year": 2026,
-      "citations": 62,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:sSrBHYA8nusC",
-      "key": "hW23VKIAAAAJ:sSrBHYA8nusC"
     },
     {
       "title": "SongGen: A Single Stage Auto-regressive Transformer for Text-to-Song Generation",
@@ -492,7 +492,7 @@
       "authors": "J Bu, P Ling, Y Zhou, P Zhang, T Wu, X Dong, Y Zang, Y Cao, D Lin, ...",
       "venue": "Advances in Neural Information Processing Systems 38, 144317-144351, 2026",
       "year": 2026,
-      "citations": 26,
+      "citations": 27,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:J_g5lzvAfSwC",
       "key": "hW23VKIAAAAJ:J_g5lzvAfSwC"
     },
@@ -546,7 +546,7 @@
       "authors": "Z Liu, Z Niu, Q Xiao, Z Zheng, R Yuan, Y Zang, Y Cao, X Dong, J Liang, ...",
       "venue": "International Conference on Learning Representations, 134703-134731, 2026",
       "year": 2026,
-      "citations": 20,
+      "citations": 21,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:q3oQSFYPqjQC",
       "key": "hW23VKIAAAAJ:q3oQSFYPqjQC"
     },
@@ -605,6 +605,15 @@
       "key": "hW23VKIAAAAJ:a0OBvERweLwC"
     },
     {
+      "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
+      "authors": "X Fang, Y Wang, W Yu, R Fang, Z Li, Z Li, T Gu, X Wei, Y Zang, H Li, D Lin, ...",
+      "venue": "arXiv preprint arXiv:2610.23986, 2026",
+      "year": 2026,
+      "citations": 16,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:b1wdh0AR-JQC",
+      "key": "hW23VKIAAAAJ:b1wdh0AR-JQC"
+    },
+    {
       "title": "Deciphering cross-modal alignment in large vision-language models via modality integration rate",
       "authors": "Q Huang, X Dong, P Zhang, Y Zang, Y Cao, J Wang, W Zhang, N Yu",
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV), 218-227, 2025",
@@ -648,15 +657,6 @@
       "citations": 15,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:WA5NYHcadZ8C",
       "key": "hW23VKIAAAAJ:WA5NYHcadZ8C"
-    },
-    {
-      "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
-      "authors": "X Fang, Y Wang, W Yu, R Fang, Z Li, Z Li, T Gu, X Wei, Y Zang, H Li, D Lin, ...",
-      "venue": "arXiv preprint arXiv:2610.23986, 2026",
-      "year": 2026,
-      "citations": 15,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:b1wdh0AR-JQC",
-      "key": "hW23VKIAAAAJ:b1wdh0AR-JQC"
     },
     {
       "title": "Fine-grained grpo for precise preference alignment in flow models",
@@ -713,6 +713,15 @@
       "key": "hW23VKIAAAAJ:_Ybze24A_UAC"
     },
     {
+      "title": "Demo-icl: In-context learning for procedural video knowledge acquisition",
+      "authors": "Y Dong, S Tian, S Liu, S Ding, Y Zang, X Dong, Y Cao, J Wang, Z Liu",
+      "venue": "arXiv preprint arXiv:2602.08439, 2026",
+      "year": 2026,
+      "citations": 11,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:tKAzc9rXhukC",
+      "key": "hW23VKIAAAAJ:tKAzc9rXhukC"
+    },
+    {
       "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
       "authors": "L Bai, J Cao, C Chen, G Chen, K Chen, G Cheng, E Cui, X Dai, S Ding, ...",
       "venue": "arXiv preprint arXiv:2608.13505, 2026",
@@ -738,15 +747,6 @@
       "citations": 11,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:zYLM7Y9cAGgC",
       "key": "hW23VKIAAAAJ:zYLM7Y9cAGgC"
-    },
-    {
-      "title": "Demo-icl: In-context learning for procedural video knowledge acquisition",
-      "authors": "Y Dong, S Tian, S Liu, S Ding, Y Zang, X Dong, Y Cao, J Wang, Z Liu",
-      "venue": "arXiv preprint arXiv:2602.08439, 2026",
-      "year": 2026,
-      "citations": 10,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:tKAzc9rXhukC",
-      "key": "hW23VKIAAAAJ:tKAzc9rXhukC"
     },
     {
       "title": "LSVOS 2025 Challenge Report: Recent Advances in Complex Video Object Segmentation",
@@ -776,11 +776,11 @@
       "key": "hW23VKIAAAAJ:d1gkVwhDpl0C"
     },
     {
-      "title": "EndoCoT: Scaling Endogenous Chain-of-Thought Reasoning in Diffusion Models",
+      "title": "Endocot: Scaling endogenous chain-of-thought reasoning in diffusion models supplementary material",
       "authors": "X Dai, Y Zhou, L Xing, J Bu, X Wei, Y Liu, B Zhang, K Chen, Y Zang",
-      "venue": "arXiv preprint arXiv:2603.12252, 2026",
+      "venue": "European Conference on Computer Vision, 621-638, 2026",
       "year": 2026,
-      "citations": 8,
+      "citations": 9,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:uLbwQdceFCQC",
       "key": "hW23VKIAAAAJ:uLbwQdceFCQC"
     },
@@ -801,15 +801,6 @@
       "citations": 8,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:0EnyYjriUFMC",
       "key": "hW23VKIAAAAJ:0EnyYjriUFMC"
-    },
-    {
-      "title": "Pyramiddrop: Accelerating your large vision-language models via pyramid visual redundancy reduction. arXiv Preprint, 2024",
-      "authors": "L Xing, Q Huang, X Dong, J Lu, P Zhang, Y Zang, Y Cao, C He, J Wang, ...",
-      "venue": "",
-      "year": null,
-      "citations": 8,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:vDijr-p_gm4C",
-      "key": "hW23VKIAAAAJ:vDijr-p_gm4C"
     },
     {
       "title": "Trivia: Self-supervised fine-tuning of vision-language models for table recognition",
@@ -911,6 +902,15 @@
       "key": "hW23VKIAAAAJ:tYavs44e6CUC"
     },
     {
+      "title": "Pyramiddrop: Accelerating your large vision-language models via pyramid visual redundancy reduction. arXiv Preprint, 2024",
+      "authors": "L Xing, Q Huang, X Dong, J Lu, P Zhang, Y Zang, Y Cao, C He, J Wang, ...",
+      "venue": "",
+      "year": null,
+      "citations": 3,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&pagesize=100&citation_for_view=hW23VKIAAAAJ:vDijr-p_gm4C",
+      "key": "hW23VKIAAAAJ:vDijr-p_gm4C"
+    },
+    {
       "title": "Visual-ERM: Reward modeling for visual equivalence, 2026",
       "authors": "Z Liu, S Ding, X Fang, X Dai, P Yang, J Liang, J Wang, K Chen, D Lin, ...",
       "venue": "URL https://arxiv. org/abs/2603.13224, 0",
@@ -954,15 +954,6 @@
       "citations": 2,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&cstart=100&pagesize=100&citation_for_view=hW23VKIAAAAJ:evX43VCCuoAC",
       "key": "hW23VKIAAAAJ:evX43VCCuoAC"
-    },
-    {
-      "title": "EndoCoT: Scaling Endogenous Chain-of-Thought Reasoning in Diffusion Models Supplementary Material",
-      "authors": "X Dai, Y Zhou, L Xing, J Bu, X Wei, Y Liu, B Zhang, K Chen, Y Zang",
-      "venue": "European Conference on Computer Vision, 621-638, 2026",
-      "year": 2026,
-      "citations": 1,
-      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&cstart=100&pagesize=100&citation_for_view=hW23VKIAAAAJ:vbGhcppDl1QC",
-      "key": "hW23VKIAAAAJ:vbGhcppDl1QC"
     },
     {
       "title": "InstantFusion: A Shared Latent Interface for Heterogeneous Image Generators",
@@ -1017,6 +1008,15 @@
       "citations": 0,
       "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&cstart=100&pagesize=100&citation_for_view=hW23VKIAAAAJ:MLfJN-KU85MC",
       "key": "hW23VKIAAAAJ:MLfJN-KU85MC"
+    },
+    {
+      "title": "EndoCoT: Scaling Endogenous Chain-of-Thought Reasoning in Diffusion Models Supplementary Material",
+      "authors": "X Dai, Y Zhou, L Xing, J Bu, X Wei, Y Liu, B Zhang, K Chen, Y Zang",
+      "venue": "European Conference on Computer Vision, 621-638, 2026",
+      "year": 2026,
+      "citations": 0,
+      "pub_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&cstart=100&pagesize=100&citation_for_view=hW23VKIAAAAJ:vbGhcppDl1QC",
+      "key": "hW23VKIAAAAJ:vbGhcppDl1QC"
     },
     {
       "title": "Intern Lumina U2: A Multi-Codebook Diffusion Large Language Model for Omni-Visual Understanding and Image Generation",
@@ -1091,6 +1091,6 @@
       "key": "hW23VKIAAAAJ:D_sINldO8mEC"
     }
   ],
-  "last_updated": "2026-12-12 16:03:28",
+  "last_updated": "2026-12-13 15:31:26",
   "scraper_method": "serpapi"
 }
